@@ -1,0 +1,81 @@
+.table-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    /* Zorgt ervoor dat de inhoud aan de bovenkant begint */
+    padding: 20px;
+    min-height: 100vh;
+    /* Zorgt ervoor dat de container de volledige hoogte van het scherm inneemt */
+
+    /* Voeg marge toe om de sectie iets onder de navigatiebalk te plaatsen */
+}
+
+.error-message {
+    color: red !important;
+    font-weight: bold !important;
+    background-color: #f8d7da !important;
+    border: 1px solid #f5c6cb !important;
+    padding: 10px !important;
+    border-radius: 5px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+    text-align: center !important;
+    max-height: 45px;
+    width: 100%;
+    /* Zorgt ervoor dat de foutmelding de volledige breedte inneemt */
+    max-width: 800px;
+    /* Beperkt de maximale breedte van de foutmelding */
+    position: absolute;
+    /* Maakt de foutmelding absoluut gepositioneerd */
+    top: 60px;
+
+}
+
+.greeting {
+    margin-bottom: 5px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    padding: 10px 20px;
+    border: none;
+    background-color: #6fa79e;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tab.active {
+    background-color: #007bff;
+    color: white;
+}
+
+section {
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 800px;
+    /* Beperkt de maximale breedte van de sectie */
+    background-color: #6fa79e;
+    border-radius: 12px;
+    /* Maakt de randen ronder */
+    padding: 20px;
+    /* Voeg padding toe voor een betere lay-out */
+    height: 400px;
+    /* Constante hoogte voor de sectie */
+    box-sizing: border-box;
+    /* Zorgt ervoor dat padding wordt meegerekend in de hoogte en breedte */
+}
+
+header h2 {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+strong {
+    color: black;
+}

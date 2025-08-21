@@ -1,0 +1,25 @@
+@startuml Login Sequence Diagram
+actor User
+participant AccountController
+participant AccountService
+participant UserService
+participant PasswordRepository
+participant AppDbContext
+participant HttpContext
+
+User -> AccountController: Login(LoginDTO)
+AccountController -> AccountService: GetLoginByUser(LoginDTO)
+AccountService -> UserService: GetLoginByUserAsync(LoginDTO)
+UserService -> AppDbContext: GetUserByUsername(loginDto.Username)
+AppDbContext --> UserService: User
+UserService -> PasswordRepository: GetPasswordByBsn(user.BSN)
+PasswordRepository --> UserService: PasswordEntity
+UserService -> PasswordHasherService: HashPasswordWithSalt(loginDto.Password, passwordEntity.Salt)
+PasswordHasherService --> UserService: HashedPassword
+UserService -> AccountService: User
+AccountService -> AccountService: CreateSession(User)
+AccountService -> HttpContext: SignInUser(HttpContext, User)
+HttpContext --> AccountService: SignedIn
+AccountService --> AccountController: Token
+AccountController --> User: Token
+@enduml

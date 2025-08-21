@@ -1,0 +1,113 @@
+/* src/app/patientClinic-panel/patientClinic-panel.component.css */
+.patientClinic-panel-container {
+    display: flex;
+    padding: 20px;
+    margin: 0px 120px;
+  }
+  
+  .user-info {
+    flex: 1;
+    padding: 20px;
+    max-width: 500px;
+    text-align: center;
+  }
+  
+  .user-info img {
+    width: 150px;
+    height: 150px;
+    background-color: #D9D9D9;
+    padding: 10px;
+  }
+  
+  .clinic-list {
+    flex: 2;
+    padding: 20px;
+    max-width: 768px;
+  }
+  
+  .clinic-list h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  
+  ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  li {
+    margin-bottom: 20px;
+  }
+  
+  /* src/app/clinic-card/clinic-card.component.css */
+  .clinic-card {
+    display: flex;
+    background-color: #c1e3e8;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .clinic-image {
+    flex: 1;
+    padding: 10px;
+  }
+  
+  .clinic-image img {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .clinic-details {
+    flex: 3;
+    padding-left: 20px;
+  }
+  
+  .clinic-details h4 {
+    margin: 0;
+  }
+  
+  .clinic-details p {
+    margin: 5px 0;
+  }
+  
+  button {
+    background-color: #5db4e3;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background-color: #4a9cc8;
+  }
+  
+  .user_name {
+    font-size: 40px;
+    color: #fff;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+
+  .clinic_name {
+    font-size: 24px;
+    color: #fff;
+    font-weight: bold;
+    margin-top: 25px;
+  }
+
+  .width_relevant {
+    width: 100%;
+  }
+
+  .ng-fa-icon {
+    font-size: 40px;
+    color: #FFF;
+  }
+
+  .img-slide {
+    background-color: #D9D9D9;
+  }

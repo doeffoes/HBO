@@ -1,0 +1,89 @@
+@startuml ReviewDomainModel
+
+' Layout configuration
+left to right direction
+skinparam linetype ortho
+skinparam groupInheritance 2
+
+package "Domain Types" {
+    class Review {
+        +int ReviewId
+        +DateTime DateOfReview
+        +string FirstName
+        +string LastName
+        +int MedicalProfessionalBSN
+        +string Message
+        +int Rating
+    }
+
+    class MedicalProfessional {
+        +int BSN
+        +string FirstName
+        +string LastName
+        +string Specialization
+        +int YearsOfExperience
+    }
+
+    class Patient {
+        +int BSN
+        +string FirstName
+        +string LastName
+        +DateTime DateOfBirth
+    }
+}
+
+package "DTOs" {
+    class ReviewDto {
+        +int ReviewId
+        +DateTime DateOfReview
+        +string FirstName
+        +string LastName
+        +int MedicalProfessionalBSN
+        +string Message
+        +int Rating
+    }
+
+    class MedicalProfessionalDto {
+        +int BSN
+        +string FirstName
+        +string LastName
+        +string Specialization
+        +int YearsOfExperience
+    }
+
+    class ReviewsDto {
+        +int ReviewId
+        +DateTime DateOfReview
+        +string FirstName
+        +string LastName
+        +int MedicalProfessionalBSN
+        +string Message
+        +int Rating
+    }
+}
+
+package "Services" {
+    interface IReviewService {
+        +Task<bool> CreateReview(Review reviewModel)
+        +Task<List<MedicalProfessionalDto>> GetMedicalProfessionals()
+        +Task<List<ReviewsDto>> GetReviews(int bsn)
+    }
+}
+
+package "Controllers" {
+    class ReviewController {
+        +Task<IActionResult> CreateReview(ReviewDto reviewDto)
+        +Task<IActionResult> GetMedicalProfessionals()
+        +Task<IActionResult> GetReviews(int bsn)
+    }
+}
+
+' Relationships
+ReviewController --> IReviewService
+IReviewService --> Review
+IReviewService --> MedicalProfessional
+IReviewService --> ReviewsDto
+Review --> ReviewDto
+MedicalProfessional --> MedicalProfessionalDto
+
+@enduml

@@ -1,0 +1,17 @@
+<article class="clinic-card">
+  <article *ngIf="clinic">
+    <article class="clinic-image">
+      <img src="assets/clinic-placeholder.png" alt="Clinic Image">
+    </article>
+    <p class="clinic-distance">Distance: {{ clinic.distance }} km</p>
+  </article>
+
+  <section class="clinic-details" *ngIf="clinic">
+    <h4 class="clinic-name">
+      {{ clinic.name }}
+      <span class="clinic-rating">⭐ {{ clinic.stars }} stars</span>
+    </h4>
+    <p class="clinic-description" [ariaValueMax]="200">{{ clinic.description }}</p>
+    <button class="read-more" [routerLink]="['/clinic', clinic.id]">Read more</button>
+  </section>
+</article>

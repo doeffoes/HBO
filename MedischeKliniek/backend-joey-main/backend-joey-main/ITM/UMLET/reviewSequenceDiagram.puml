@@ -1,0 +1,74 @@
+@startuml ReviewEndpointsSequenceDiagram
+actor Client
+participant ReviewController
+participant ReviewService
+participant ReviewRepository
+database Database
+
+title Review Endpoints Sequence Diagram
+
+' Create Review Flow
+group Create Review
+    Client -> ReviewController: POST /api/review/create
+    activate ReviewController
+
+    ReviewController -> ReviewService: CreateReview(reviewModel)
+    activate ReviewService
+    ReviewService -> ReviewRepository: CreateReview(reviewModel)
+    activate ReviewRepository
+    ReviewRepository -> Database: Add reviewModel
+    Database --> ReviewRepository: success
+    ReviewRepository --> ReviewService: true
+    deactivate ReviewRepository
+
+    ReviewService --> ReviewController: true
+    deactivate ReviewService
+
+    ReviewController --> Client: 200 OK
+    deactivate ReviewController
+end
+
+' Get Reviews Flow
+group Get Reviews
+    Client -> ReviewController: GET /api/review/all/{BSN}
+    activate ReviewController
+
+    ReviewController -> ReviewService: GetReviews(bsn)
+    activate ReviewService
+    ReviewService -> ReviewRepository: GetReviews(bsn)
+    activate ReviewRepository
+    ReviewRepository -> Database: Fetch reviews by bsn
+    Database --> ReviewRepository: List<Review>
+    ReviewRepository --> ReviewService: List<Review>
+    deactivate ReviewRepository
+
+    ReviewService -> ReviewService: Convert to ReviewsDto
+    ReviewService --> ReviewController: List<ReviewsDto>
+    deactivate ReviewService
+
+    ReviewController --> Client: 200 OK + List<ReviewsDto>
+    deactivate ReviewController
+end
+
+' Get Medical Professionals Flow
+group Get Medical Professionals
+    Client -> ReviewController: GET /api/review/medicalprofessional
+    activate ReviewController
+
+    ReviewController -> ReviewService: GetMedicalProfessionals()
+    activate ReviewService
+    ReviewService -> ReviewRepository: GetAllMedicalProfessionals()
+    activate ReviewRepository
+    ReviewRepository -> Database: Fetch all medical professionals
+    Database --> ReviewRepository: List<MedicalProfessional>
+    ReviewRepository --> ReviewService: List<MedicalProfessional>
+    deactivate ReviewRepository
+
+    ReviewService -> ReviewService: Convert to MedicalProfessionalDto
+    ReviewService --> ReviewController: List<MedicalProfessionalDto>
+    deactivate ReviewService
+
+    ReviewController --> Client: 200 OK + List<MedicalProfessionalDto>
+    deactivate ReviewController
+end
+@enduml

@@ -1,0 +1,213 @@
+@startuml uml
+!define ENTITY(x) class x << (E,#FFAAAA) >>
+!define SERVICE(x) class x << (S,#AAFFAA) >>
+!define CONTROLLER(x) class x << (C,#AAAAFF) >>
+!define REPOSITORY(x) class x << (R,#FFFFAA) >>
+
+ENTITY(User) {
+    +int BSN
+    +string UserName
+    +string UserType
+}
+
+ENTITY(Patient) {
+    +int BSN
+    +string FirstName
+    +string LastName
+    +User User
+}
+
+ENTITY(MedicalProfessional) {
+    +int BSN
+    +string FirstName
+    +string LastName
+    +User User
+    +int BIGNumber
+    +string Specialties
+    +decimal ReviewRating
+    +string ContactEmail
+    +string OfficePhone
+}
+
+ENTITY(MedicalRecord) {
+    +int RecordId
+    +int PatientBSN
+    +Patient Patient
+    +int MedicalProfessionalBSN
+    +MedicalProfessional MedicalProfessional
+    +DateTime DateOfRecord
+    +string Diagnosis
+    +string Treatment
+    +string? MedicationsPrescribed
+    +string? TestResults
+    +string? FollowUpRecommendations
+}
+
+ENTITY(Referral) {
+    +int ReferralId
+    +int PatientBSN
+    +Patient Patient
+    +int MedicalProfessionalBSN
+    +MedicalProfessional MedicalProfessional
+    +string ReferredTo
+    +string ReasonForReferral
+    +DateTime DateOfReferral
+    +int ReferralStatus
+}
+
+ENTITY(Appointment) {
+    +int AppointmentId
+    +int PatientBSN
+    +Patient Patient
+    +int MedicalProfessionalBSN
+    +MedicalProfessional MedicalProfessional
+    +DateTime AppointmentDateAndTime
+    +string ClinicLocation
+    +string ReasonForVisit
+    +string? NotesOrObservations
+    +string Status
+}
+
+ENTITY(GpNote) {
+    +int NoteId
+    +int PatientBSN
+    +Patient Patient
+    +int GeneralPractitionerBSN
+    +MedicalProfessional MedicalProfessional
+    +DateTime DateOfNote
+    +string ObservationOrComment
+    +string? NextStepOrPlan
+}
+
+ENTITY(MedicalTest) {
+    +int TestId
+    +int PatientBSN
+    +Patient Patient
+    +int MedicalProfessionalBSN
+    +MedicalProfessional MedicalProfessional
+    +string TestName
+    +DateTime DateOfTest
+    +string? Results
+    +DateTime? DateOfResults
+    +string LabInformation
+}
+
+ENTITY(DentalProcedure) {
+    +int ProcedureId
+    +int PatientBSN
+    +Patient Patient
+    +int MedicalProfessionalBSN
+    +MedicalProfessional MedicalProfessional
+    +string ProcedureName
+    +DateTime DateOfProcedure
+    +decimal Cost
+    +string? MaterialsUsed
+    +string? AnesthesiaUsed
+}
+
+ENTITY(DentalRecord) {
+    +int RecordId
+    +int PatientBSN
+    +Patient Patient
+    +int MedicalProfessionalBSN
+    +MedicalProfessional MedicalProfessional
+    +DateTime DateOfRecord
+    +string DentalDiagnosis
+    +string? TreatmentProvided
+    +int TeethCleaned
+    +string? XRayResults
+    +DateTime? NextDentalAppointment
+}
+
+ENTITY(PatientMessage) {
+    +int MessageId
+    +int PatientBSN
+    +Patient Patient
+    +int MedicalProfessionalBSN
+    +MedicalProfessional MedicalProfessional
+    +DateTime DateSend
+    +string MessageContent
+    +int ReplyStatus
+}
+
+SERVICE(UserService) {
+    +Task<User?> GetLoginByUserAsync(LoginDTO loginDto)
+    +Task<User?> RegisterUserAsync(User user, string password)
+}
+
+SERVICE(AccountService) {
+    +Task<User?> GetLoginByUser(LoginDTO loginDto)
+    +Task<User?> RegisterUser(User user, string password)
+    +Task<string?> CreateSession(User user)
+    +Task SignInUser(HttpContext httpContext, User user)
+}
+
+SERVICE(MedicalRecordService) {
+    +Task<MedicalRecordDTO?> GetMedicalRecordByPatientBSN(int patientBSN)
+}
+
+SERVICE(MedicalProfessionalService) {
+    +Task<List<MedicalProfessionalDTO>> GetMedicalProfessionalsByPatientBSN(int patientBSN)
+}
+
+CONTROLLER(AccountController) {
+    +Task<IActionResult> Register(RegisterDTO registerDTO)
+    +Task<IActionResult> Login(LoginDTO loginDto)
+}
+
+CONTROLLER(MedicalRecordController) {
+    +Task<ActionResult<MedicalRecordDTO>> GetMedicalRecordByPatientBSN(int patientBSN)
+}
+
+CONTROLLER(MedicalProfessionalController) {
+    +Task<ActionResult<List<MedicalProfessionalDTO>>> GetMedicalProfessional(int patientBSN)
+}
+
+REPOSITORY(UserRepository) {
+    +Task<User?> GetUserByUsername(string username)
+}
+
+REPOSITORY(PasswordRepository) {
+    +Task<Password?> GetPasswordByBsn(int bsn)
+}
+
+REPOSITORY(MedicalRecordRepository) {
+    +Task<MedicalRecord?> GetMedicalRecordByPatientBSN(int patientBSN)
+    +Task<List<MedicalRecord>> GetAllMedicalRecords()
+}
+
+REPOSITORY(MedicalProfessionalRepository) {
+    +Task<List<MedicalProfessional>> GetMedicalProfessionalsByPatientBSN(int patientBSN)
+}
+
+UserService --> UserRepository
+UserService --> PasswordRepository
+AccountService --> UserService
+AccountController --> AccountService
+MedicalRecordService --> MedicalRecordRepository
+MedicalRecordController --> MedicalRecordService
+MedicalProfessionalService --> MedicalProfessionalRepository
+MedicalProfessionalController --> MedicalProfessionalService
+
+UserRepository --> User
+PasswordRepository --> User
+MedicalRecordRepository --> MedicalRecord
+MedicalProfessionalRepository --> MedicalProfessional
+
+MedicalRecord --> Patient
+MedicalRecord --> MedicalProfessional
+Referral --> Patient
+Referral --> MedicalProfessional
+Appointment --> Patient
+Appointment --> MedicalProfessional
+GpNote --> Patient
+GpNote --> MedicalProfessional
+MedicalTest --> Patient
+MedicalTest --> MedicalProfessional
+DentalProcedure --> Patient
+DentalProcedure --> MedicalProfessional
+DentalRecord --> Patient
+DentalRecord --> MedicalProfessional
+PatientMessage --> Patient
+PatientMessage --> MedicalProfessional
+@enduml

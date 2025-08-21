@@ -1,0 +1,85 @@
+@startuml class_diagram_controllers_services_repositories
+!define CONTROLLER(x) class x << (C,#AAAAFF) >>
+!define SERVICE(x) class x << (S,#AAFFAA) >>
+!define REPOSITORY(x) class x << (R,#FFFFAA) >>
+
+package "Controllers" {
+    CONTROLLER(AccountController) {
+        +Task<IActionResult> Register(RegisterDTO registerDTO)
+        +Task<IActionResult> Login(LoginDTO loginDto)
+    }
+
+    CONTROLLER(MedicalRecordController) {
+        +Task<ActionResult<MedicalRecordDTO>> GetMedicalRecordByPatientBSN(int patientBSN)
+    }
+
+    CONTROLLER(MedicalProfessionalController) {
+        +Task<ActionResult<List<MedicalProfessionalDTO>>> GetMedicalProfessional(int patientBSN)
+    }
+}
+
+package "Services" {
+    SERVICE(AccountService) {
+        +Task<User?> GetLoginByUser(LoginDTO loginDto)
+        +Task<User?> RegisterUser(User user, string password)
+        +Task<string?> CreateSession(User user)
+        +Task SignInUser(HttpContext httpContext, User user)
+    }
+
+    SERVICE(UserService) {
+        +Task<User?> GetLoginByUserAsync(LoginDTO loginDto)
+        +Task<User?> RegisterUserAsync(User user, string password)
+    }
+
+    SERVICE(MedicalRecordService) {
+        +Task<MedicalRecordDTO?> GetMedicalRecordByPatientBSN(int patientBSN)
+    }
+
+    SERVICE(MedicalProfessionalService) {
+        +Task<List<MedicalProfessionalDTO>> GetMedicalProfessionalsByPatientBSN(int patientBSN)
+    }
+
+    SERVICE(PasswordHasherService) {
+        +string HashPasswordWithSalt(string password, string salt)
+    }
+
+    SERVICE(SessionService) {
+        +Task SignInUser(HttpContext httpContext, User user)
+    }
+}
+
+package "Repositories" {
+    REPOSITORY(UserRepository) {
+        +Task<User?> GetUserByUsername(string username)
+    }
+
+    REPOSITORY(PasswordRepository) {
+        +Task<Password?> GetPasswordByBsn(int bsn)
+    }
+
+    REPOSITORY(MedicalRecordRepository) {
+        +Task<MedicalRecord?> GetMedicalRecordByPatientBSN(int patientBSN)
+        +Task<List<MedicalRecord>> GetAllMedicalRecords()
+    }
+
+    REPOSITORY(MedicalProfessionalRepository) {
+        +Task<List<MedicalProfessional>> GetMedicalProfessionalsByPatientBSN(int patientBSN)
+    }
+
+    REPOSITORY(SessionRepository) {
+        +Task<Session?> GetSessionByToken(string token)
+    }
+}
+
+AccountController --> AccountService
+MedicalRecordController --> MedicalRecordService
+MedicalProfessionalController --> MedicalProfessionalService
+AccountService --> UserService
+AccountService --> PasswordHasherService
+AccountService --> SessionService
+UserService --> UserRepository
+UserService --> PasswordRepository
+MedicalRecordService --> MedicalRecordRepository
+MedicalProfessionalService --> MedicalProfessionalRepository
+SessionService --> SessionRepository
+@enduml

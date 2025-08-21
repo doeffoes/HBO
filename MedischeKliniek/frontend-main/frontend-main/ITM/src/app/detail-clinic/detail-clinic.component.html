@@ -1,0 +1,64 @@
+<article class="clinic-container">
+  <header class="clinic-header" *ngIf="clinic">
+    <h1 class="clinic-title">{{ clinic.name }}</h1>
+  </header>
+
+  <section class="clinic-content">
+
+    <section>
+      <!-- Image Section -->
+      <section class="clinic-img">
+        <figure class="clinic-image-inner">
+          <img src="https://via.placeholder.com/150" alt="Clinic image" />
+        </figure>
+      </section>
+
+      <section class="clinic-details">
+        <!-- Clinic Details Section -->
+        <section class="clinic-details-in">
+          <section class="clinic-details-inner">
+            <section class="clinic-details-inner-adres">
+              <p class="address-title">Bezoekadres</p>
+              <address>
+                Van Linschotenlaan 1<br />
+                1212ES<br />
+                Hilversum
+              </address>
+            </section>
+
+            <section class="rating" *ngIf="clinic">
+              <span>⭐</span> <span> {{ clinic.stars }}</span>
+            </section>
+          </section>
+
+          <!-- Nearby Hospitals -->
+          <section class="nearby-hospitals" *ngIf="clinic">
+            <p class="nearby-hospitals-title">
+              Ziekenhuizen in de buurt ({{ clinic.distance }})
+            </p>
+            <ul>
+              <li><a href="#">Academisch Medisch Centrum (AMC)</a></li>
+              <li><a href="#">ACCZ | A Klinieken - locatie Utrecht</a></li>
+              <li><a href="#">Anatomomie - locatie Amersfoort | Kliniek</a></li>
+              <li><a href="#">Anatomomie - locatie Amstelveen | Kliniek</a></li>
+              <li><a href="#">Anatomomie - locatie Utrecht | Kliniek</a></li>
+              <li><a href="#">Meer ziekenhuizen</a></li>
+            </ul>
+          </section>
+        </section>
+      </section>
+    </section>
+
+    <!-- Clinic Description Section -->
+    <section class="clinic-description" *ngIf="clinic">
+      <h2>Lorem ipsum</h2>
+      <p>
+        Kleinschalig, geen wachttijden, snelle diagnostiek en behandeling. Dat
+        is kenmerkend voor Van Linschoten Specialisten. Met deze filosofie
+        startte Van Linschoten Specialisten in 2007 hun zelfstandige kliniek in
+        Hilversum.
+      </p>
+      <!-- (Rest of the description) -->
+    </section>
+  </section>
+</article>

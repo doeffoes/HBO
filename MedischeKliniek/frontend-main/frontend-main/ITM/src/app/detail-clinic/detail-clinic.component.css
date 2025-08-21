@@ -1,0 +1,91 @@
+.clinic-container {
+    padding: 20px;
+    width: 70%;
+    margin: 0 auto;
+    border-radius: 10px;
+  }
+  
+  .clinic-content {
+    display: flex;
+  }
+  
+  .clinic-header {
+    text-align: left;
+    margin-bottom: 20px;
+  }
+  
+  .clinic-title {
+    font-size: 2em;
+    font-weight: bold;
+  }
+  
+  .clinic-image-inner {
+    border-radius: 10px;
+    margin: 0;
+  }
+  
+  .clinic-details-inner {
+    flex-grow: 1;
+    justify-content: flex-start;
+    align-items: end;
+  }
+  
+  .address-title {
+    font-weight: bold;
+  }
+
+  .clinic-details-inner-adres {
+    margin-top: 50px;
+  }
+  
+  .rating {
+    font-size: 1.2em;
+  }
+  
+  .nearby-hospitals ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .nearby-hospitals ul li {
+    margin: 5px 0;
+  }
+  
+  .nearby-hospitals ul li a {
+    color: #0b6b9f;
+    text-decoration: none;
+  }
+  
+  .clinic-description {
+    margin-left: 50px;
+  }
+  
+  .clinic-description h2 {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-top: 0;
+  }
+  
+  .clinic-description p {
+    font-size: 1em;
+    line-height: 1.5;
+  }
+
+  .clinic-details-inner {
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .clinic-details {
+    width: 325px;
+  }
+
+  .nearby-hospitals-title {
+    font-weight: bold;
+    font-size: 22px;
+    margin: 20px 0;
+  }
+
+  .nearby-hospitals {
+    margin-top: 50px;
+  }

@@ -1,0 +1,37 @@
+<main class="insurance-container">
+  <section class="outer-insurance-widget">
+    <section *ngIf="!healthInsurancePolicyModel" class="insurance-widget">
+      <h1>Something went wrong, please try again later</h1>
+    </section>
+
+    <section *ngIf="healthInsurancePolicyModel" class="insurance-widget">
+      <!-- name and provider name -->
+      <section class="header-container">
+        <h1 class="full-name-header">
+          {{ healthInsurancePolicyModel.firstName }}
+          {{ healthInsurancePolicyModel.middleNames }}
+          {{ healthInsurancePolicyModel.lastName }}
+        </h1>
+        <h2 class="provider-name">
+          {{ healthInsurancePolicyModel.providerName }}
+        </h2>
+      </section>
+
+      <!-- policy number and dates -->
+      <section class="details-container">
+        <small class="policy-number"
+          >Polisnummer: {{ healthInsurancePolicyModel.policyNumber }}</small
+        >
+        <small class="dates">
+          {{ healthInsurancePolicyModel.startDate | date : "dd/MM/yyyy" }} -
+          {{ healthInsurancePolicyModel.endDate | date : "dd/MM/yyyy" }}
+        </small>
+      </section>
+
+      <!-- coverage description -->
+      <p class="coverage-description">
+        {{ healthInsurancePolicyModel.coverageDescription }}
+      </p>
+    </section>
+  </section>
+</main>

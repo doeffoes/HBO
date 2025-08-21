@@ -1,0 +1,75 @@
+@startuml Session Validation Flow
+
+title Session Validation Flow
+
+actor Client
+participant SessionMiddleware
+participant SessionService
+participant Database
+
+' Success Flow
+group Valid Session
+    Client -> SessionMiddleware: Any API Request
+    activate SessionMiddleware
+
+    SessionMiddleware -> SessionService: ValidateAndGetSession(sessionId)
+    activate SessionService
+    SessionService -> Database: GetSession(sessionId)
+    Database --> SessionService: session
+
+    SessionService -> SessionService: ValidateSessionExpiry(session)
+    alt Session Near Expiry
+        SessionService -> Database: ExtendSession(sessionId)
+        Database --> SessionService: updated
+    end
+
+    SessionService --> SessionMiddleware: (isValid: true, userType)
+    deactivate SessionService
+
+    SessionMiddleware -> Client: Continue to API Handler
+    deactivate SessionMiddleware
+end
+
+' Error Flows
+group No Session Cookie
+    Client -> SessionMiddleware: Any API Request
+    activate SessionMiddleware
+    SessionMiddleware -> SessionMiddleware: Check Session Cookie
+    SessionMiddleware --> Client: 401 Unauthorized
+    deactivate SessionMiddleware
+end
+
+group Expired Session
+    Client -> SessionMiddleware: Any API Request
+    activate SessionMiddleware
+    
+    SessionMiddleware -> SessionService: ValidateAndGetSession(sessionId)
+    activate SessionService
+    SessionService -> Database: GetSession(sessionId)
+    Database --> SessionService: session
+    
+    SessionService -> SessionService: ValidateSessionExpiry(session)
+    SessionService --> SessionMiddleware: (isValid: false, null)
+    deactivate SessionService
+    
+    SessionMiddleware -> SessionMiddleware: HandleInvalidSession()
+    SessionMiddleware --> Client: 401 Unauthorized
+    deactivate SessionMiddleware
+end
+
+group Database Error
+    Client -> SessionMiddleware: Any API Request
+    activate SessionMiddleware
+    
+    SessionMiddleware -> SessionService: ValidateAndGetSession(sessionId)
+    activate SessionService
+    SessionService -> Database: GetSession(sessionId)
+    Database --> SessionService: error
+    SessionService --> SessionMiddleware: throws Exception
+    deactivate SessionService
+    
+    SessionMiddleware --> Client: 500 Internal Server Error
+    deactivate SessionMiddleware
+end
+
+@enduml

@@ -1,0 +1,59 @@
+# .NET Core
+bin/
+obj/
+
+# Visual Studio Code
+.vscode/
+.history/
+
+# NuGet Packages
+*.nupkg
+**/packages/*
+!**/packages/build/
+!**/packages/build/PackageName/
+!**/packages/build/PackageName/ContentFiles/
+
+# Logs
+logs/
+*.log
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+dist/
+out/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userprefs
+*.sav
+
+# Temporary files
+*.tmp
+*.temp
+*.temp.db
+*.bak
+*.swp
+*.orig
+*.~*
+
+# Other
+*.pdb
+*.mdb
+*.cache
+*.zip
+*.tar
+*.gz
+*.rar
+*.7z
+*.tgz
+*.env
+
+# Coverlet coverage files
+coverage*.json

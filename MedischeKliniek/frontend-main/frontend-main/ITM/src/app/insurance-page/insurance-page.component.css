@@ -1,0 +1,76 @@
+.insurance-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.outer-insurance-widget {
+  width: 40rem;
+  background-color: white;
+  border-radius: 1rem;
+  padding: 1rem 4rem 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.insurance-widget {
+  color: white;
+  padding: 1rem;
+  background-color: #5a968a;
+  border-radius: 1rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.full-name-header {
+  margin: 0;
+  text-align: left;
+  font-size: 1.25rem;
+}
+
+.provider-name {
+  margin: 0;
+  text-align: right;
+  font-size: 1.25rem;
+}
+
+.details-container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 3rem;
+}
+
+.policy-number {
+  font-size: 0.875rem;
+  color: #e0e0e0;
+  text-align: left;
+}
+
+.dates {
+  font-size: 0.875rem;
+  color: #e0e0e0;
+  text-align: right;
+}
+
+.coverage-description {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 1rem;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+}

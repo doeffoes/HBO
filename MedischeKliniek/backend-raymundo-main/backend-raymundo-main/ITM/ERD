@@ -1,0 +1,222 @@
+@startuml ERD
+!define ENTITY(x) class x << (E,#FFAAAA) >>
+
+ENTITY(User) {
+    +int BSN
+    +string UserName
+    +string UserType
+}
+
+ENTITY(Patient) {
+    +int BSN
+    +string Allergies
+    +string MedicalHistory
+    +string BloodType
+    +int Height
+    +decimal Weight
+    +string CurrentMedications
+    +string SmokingStatus
+    +string AlcoholConsumption
+    +string DrugConsumption
+    +string ExerciseRoutine
+    +int PrimaryPhysician
+}
+
+ENTITY(MedicalProfessional) {
+    +int BSN
+    +int BIGNumber
+    +int YearsOfExperience
+    +string DegreesAndCertifications
+    +DateTime LicenseExpiryDate
+    +string LanguagesSpoken
+    +string WorkSchedule
+    +decimal ConsultationFee
+    +string AvailabilityStatus
+    +string ContactEmail
+    +string OfficePhone
+    +string ClinicAddress
+    +decimal ReviewRating
+    +string Specialties
+}
+
+ENTITY(MedicalRecord) {
+    +int RecordId
+    +int PatientBSN
+    +int MedicalProfessionalBSN
+    +DateTime DateOfRecord
+    +string Diagnosis
+    +string Treatment
+    +string? MedicationsPrescribed
+    +string? TestResults
+    +string? FollowUpRecommendations
+}
+
+ENTITY(Referral) {
+    +int ReferralId
+    +int PatientBSN
+    +int MedicalProfessionalBSN
+    +string ReferredTo
+    +string ReasonForReferral
+    +DateTime DateOfReferral
+    +int ReferralStatus
+}
+
+ENTITY(Appointment) {
+    +int AppointmentId
+    +int PatientBSN
+    +int MedicalProfessionalBSN
+    +DateTime AppointmentDateAndTime
+    +string ClinicLocation
+    +string ReasonForVisit
+    +string? NotesOrObservations
+    +string Status
+}
+
+ENTITY(GpNote) {
+    +int NoteId
+    +int PatientBSN
+    +int GeneralPractitionerBSN
+    +DateTime DateOfNote
+    +string ObservationOrComment
+    +string? NextStepOrPlan
+}
+
+ENTITY(MedicalTest) {
+    +int TestId
+    +int PatientBSN
+    +int MedicalProfessionalBSN
+    +string TestName
+    +DateTime DateOfTest
+    +string? Results
+    +DateTime? DateOfResults
+    +string LabInformation
+}
+
+ENTITY(DentalProcedure) {
+    +int ProcedureId
+    +int PatientBSN
+    +int MedicalProfessionalBSN
+    +string ProcedureName
+    +DateTime DateOfProcedure
+    +decimal Cost
+    +string? MaterialsUsed
+    +string? AnesthesiaUsed
+}
+
+ENTITY(DentalRecord) {
+    +int RecordId
+    +int PatientBSN
+    +int MedicalProfessionalBSN
+    +DateTime DateOfRecord
+    +string DentalDiagnosis
+    +string? TreatmentProvided
+    +int TeethCleaned
+    +string? XRayResults
+    +DateTime? NextDentalAppointment
+}
+
+ENTITY(PatientMessage) {
+    +int MessageId
+    +int PatientBSN
+    +int MedicalProfessionalBSN
+    +DateTime DateSend
+    +string MessageContent
+    +int ReplyStatus
+}
+
+ENTITY(HealthData) {
+    +int DataId
+    +int PatientBSN
+    +DateTime DateOfCollection
+    +int? HeartRate
+    +int? BloodPressure
+    +int? CholesterolLevels
+    +int? BloodSugarLevels
+    +decimal? BMI
+    +string? SleepPatterns
+    +int? StepCount
+    +int? CaloricIntake
+    +int? ExerciseDuration
+    +string? MentalHealthAssessment
+    +string? DietaryHabits
+}
+
+ENTITY(HealthAnalyticsReport) {
+    +int ReportId
+    +int PatientBSN
+    +DateTime GeneratedDate
+    +string AnalysisSummary
+    +string? HealthRiskPrediction
+    +string? Recommendations
+}
+
+ENTITY(Invoice) {
+    +int InvoiceId
+    +int PatientBSN
+    +DateTime DateIssued
+    +string ServicesRendered
+    +decimal TotalAmount
+    +int PaymentStatus
+    +string PaymentMethod
+}
+
+ENTITY(Logs) {
+    +int LogId
+    +int UserId
+    +string LogContent
+    +DateTime Timestamp
+}
+
+ENTITY(PatientNotification) {
+    +int NotificationId
+    +int PatientBSN
+    +string NotificationContent
+    +DateTime DateSent
+}
+
+ENTITY(MedicalProfessionalClinic) {
+    +int MedicalProfessionalBSN
+    +int ClinicId
+}
+
+ENTITY(Clinic) {
+    +int ClinicId
+    +string ClinicName
+    +string ClinicAddress
+    +string ClinicPhone
+}
+
+ENTITY(Passwords) {
+    +int BSN
+    +string PasswordHash
+    +string Salt
+    +bool Current
+}
+
+User "1" -- "1" Patient : has
+User "1" -- "1" MedicalProfessional : has
+Patient "1" -- "0..*" MedicalRecord : has
+MedicalProfessional "1" -- "0..*" MedicalRecord : creates
+Patient "1" -- "0..*" Referral : receives
+MedicalProfessional "1" -- "0..*" Referral : gives
+Patient "1" -- "0..*" Appointment : has
+MedicalProfessional "1" -- "0..*" Appointment : schedules
+Patient "1" -- "0..*" GpNote : has
+MedicalProfessional "1" -- "0..*" GpNote : writes
+Patient "1" -- "0..*" MedicalTest : has
+MedicalProfessional "1" -- "0..*" MedicalTest : conducts
+Patient "1" -- "0..*" DentalProcedure : has
+MedicalProfessional "1" -- "0..*" DentalProcedure : performs
+Patient "1" -- "0..*" DentalRecord : has
+MedicalProfessional "1" -- "0..*" DentalRecord : creates
+Patient "1" -- "0..*" PatientMessage : receives
+MedicalProfessional "1" -- "0..*" PatientMessage : sends
+Patient "1" -- "0..*" HealthData : has
+Patient "1" -- "0..*" HealthAnalyticsReport : has
+Patient "1" -- "0..*" Invoice : receives
+User "1" -- "0..*" Logs : creates
+Patient "1" -- "0..*" PatientNotification : receives
+MedicalProfessional "1" -- "0..*" MedicalProfessionalClinic : works_at
+Clinic "1" -- "0..*" MedicalProfessionalClinic : has
+User "1" -- "1" Passwords : has
+@enduml

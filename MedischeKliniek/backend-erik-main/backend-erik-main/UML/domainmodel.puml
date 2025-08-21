@@ -1,0 +1,126 @@
+@startuml Healthcare Domain Model
+
+' Layout configuration
+left to right direction
+skinparam linetype ortho
+skinparam groupInheritance 2
+
+package "Domain Types" {
+    enum UserType {
+        Patient
+        MedicalProfessional
+        Dentist
+        Admin
+    }
+
+    enum Province {
+        Groningen
+        Friesland
+        Drenthe
+        Overijssel
+        Flevoland
+        Gelderland
+        Utrecht
+        NoordHolland
+        ZuidHolland
+        Zeeland
+        NoordBrabant
+        Limburg
+    }
+}
+
+package "User Management" {
+    class AppUser {
+        +int BSN
+        +string UserName
+        +string FirstName
+        +string? MiddleNames
+        +string LastName
+        +DateTime DateOfBirth
+        +UserType UserType
+        +string? ICEContactName
+        +string? ICEContactPhone
+        +string ProfilePicture
+        +DateTime CreateTime
+        +int PhoneNumber
+        +string Address
+        +string InsurancePolicy
+    }
+
+    class Patient {
+        +int BSN
+        +string MedicalHistory
+        +BloodType? BloodType
+        +string? Allergies
+        +int PrimaryPhysician
+        +decimal Weight
+        +int Height
+    }
+
+    class MedicalProfessional {
+        +int BSN
+        +int BIGNumber
+        +string DegreesAndCertifications
+        +DateTime LicenseExpiryDate
+        +AvailabilityStatus Status
+        +decimal ConsultationFee
+    }
+}
+
+package "Health Records" {
+    class HealthData {
+        +int DataId
+        +int PatientBSN
+        +decimal? BMI
+        +int? BloodPressure
+        +DateTime DateOfCollection
+    }
+}
+
+package "Authentication" {
+    interface "Auth Endpoints" as AuthEndpoints {
+        +POST /api/account/login
+        +POST /api/account/register
+        +GET /api/account/check-session
+    }
+
+    class Session {
+        +string SessionId
+        +int BSN
+        +DateTime SessionEnd
+        +string UserName
+    }
+
+    interface "Session Middleware" as SessionMiddleware {
+        +Task InvokeAsync(HttpContext)
+        +Task ExtendSessionIfNeeded()
+        +Task HandleInvalidSession()
+    }
+}
+
+' Relationships
+AppUser <|-- Patient
+AppUser <|-- MedicalProfessional
+AppUser "1" -- "1" UserType
+AppUser "1" -- "1" Province
+Patient "1" *-- "*" HealthData
+Patient "1" -- "1" MedicalProfessional
+AppUser "1" -- "*" Session
+AuthEndpoints -- AppUser
+SessionMiddleware -- Session
+Session "1" -- "1" UserType
+
+' Notes
+together {
+    note right of AppUser : "Base user class"
+    note right of Patient : "Patient-specific info"
+    note right of MedicalProfessional : "Professional info"
+}
+
+together {
+    note bottom of Session : "Authentication state"
+    note bottom of AuthEndpoints : "Auth flows"
+    note bottom of SessionMiddleware : "Session validation"
+}
+
+@enduml

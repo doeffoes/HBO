@@ -1,0 +1,2 @@
+sqlite3 test.db ".read ./database_setup/sqllite/creation.sql"
+sqlite3 test.db ".read ./database_setup/sqllite/add_prescriptions.sql"

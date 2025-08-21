@@ -1,0 +1,98 @@
+@startuml Login Flow
+
+' Participants
+actor Client
+participant AccountController
+participant AuthenticationService
+participant SessionService
+database Database
+
+title Login Flow
+
+' Success Flow
+group Success Scenario
+    Client -> AccountController: POST /api/account/login
+    activate AccountController
+
+    AccountController -> AuthenticationService: ValidateLoginRequest(loginDto)
+    activate AuthenticationService
+    AuthenticationService --> AccountController: (isValid: true, error: null)
+    deactivate AuthenticationService
+
+    AccountController -> AuthenticationService: AuthenticateUser(loginDto)
+    activate AuthenticationService
+    AuthenticationService -> Database: GetUser(username)
+    Database --> AuthenticationService: user
+
+    AuthenticationService -> SessionService: CreateSessionAsync(user)
+    activate SessionService
+    SessionService -> Database: CreateSession()
+    Database --> SessionService: sessionId
+    SessionService --> AuthenticationService: sessionId
+    deactivate SessionService
+
+    AuthenticationService -> AccountController: (user, token, null)
+    deactivate AuthenticationService
+
+    AccountController -> AuthenticationService: SetupUserAuthentication()
+    AuthenticationService -> AccountController: OK
+    AccountController --> Client: 200 OK + Session Cookie
+    deactivate AccountController
+end
+
+' Error Flows
+group Invalid Request
+    Client -> AccountController: POST /api/account/login
+    activate AccountController
+    AccountController -> AuthenticationService: ValidateLoginRequest(loginDto)
+    activate AuthenticationService
+    AuthenticationService --> AccountController: (isValid: false, error: "Invalid request")
+    deactivate AuthenticationService
+    AccountController --> Client: 400 Bad Request
+    deactivate AccountController
+end
+
+group Invalid Credentials
+    Client -> AccountController: POST /api/account/login
+    activate AccountController
+    AccountController -> AuthenticationService: ValidateLoginRequest(loginDto)
+    activate AuthenticationService
+    AuthenticationService --> AccountController: (isValid: true, error: null)
+    deactivate AuthenticationService
+
+    AccountController -> AuthenticationService: AuthenticateUser(loginDto)
+    activate AuthenticationService
+    AuthenticationService -> Database: GetUser(username)
+    Database --> AuthenticationService: null
+    AuthenticationService --> AccountController: (null, null, "INVALID_CREDENTIALS")
+    deactivate AuthenticationService
+    AccountController --> Client: 401 Unauthorized
+    deactivate AccountController
+end
+
+group Session Creation Failed
+    Client -> AccountController: POST /api/account/login
+    activate AccountController
+    AccountController -> AuthenticationService: ValidateLoginRequest(loginDto)
+    activate AuthenticationService
+    AuthenticationService --> AccountController: (isValid: true, error: null)
+    deactivate AuthenticationService
+
+    AccountController -> AuthenticationService: AuthenticateUser(loginDto)
+    activate AuthenticationService
+    AuthenticationService -> Database: GetUser(username)
+    Database --> AuthenticationService: user
+
+    AuthenticationService -> SessionService: CreateSessionAsync(user)
+    activate SessionService
+    SessionService -> Database: CreateSession()
+    Database --> SessionService: error
+    SessionService --> AuthenticationService: error
+    deactivate SessionService
+    AuthenticationService --> AccountController: (null, null, "SESSION_ERROR")
+    deactivate AuthenticationService
+    AccountController --> Client: 500 Internal Server Error
+    deactivate AccountController
+end
+
+@enduml

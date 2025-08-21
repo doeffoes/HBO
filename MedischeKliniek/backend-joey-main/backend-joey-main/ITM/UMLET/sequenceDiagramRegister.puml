@@ -1,0 +1,72 @@
+@startuml Registration Flow
+
+title User Registration Flow
+
+actor Client
+participant AccountController
+participant UserRegistrationService
+participant PasswordHasher
+database Database
+
+' Success Flow
+group Success Scenario
+    Client -> AccountController: POST /api/account/register
+    activate AccountController
+
+    AccountController -> UserRegistrationService: ValidateRegistration(registerDto)
+    activate UserRegistrationService
+    UserRegistrationService -> Database: CheckUserExists(username)
+    Database --> UserRegistrationService: false
+    UserRegistrationService --> AccountController: (isValid: true, errors: null)
+
+    AccountController -> UserRegistrationService: RegisterUser(user, password)
+    UserRegistrationService -> PasswordHasher: HashPassword(password)
+    PasswordHasher --> UserRegistrationService: hashedPassword
+    UserRegistrationService -> Database: CreateUser(user, hashedPassword)
+    Database --> UserRegistrationService: user
+    UserRegistrationService --> AccountController: user
+
+    AccountController --> Client: 201 Created
+    deactivate UserRegistrationService
+    deactivate AccountController
+end
+
+' Error Flows
+group Invalid Request
+    Client -> AccountController: POST /api/account/register
+    activate AccountController
+    AccountController -> UserRegistrationService: ValidateRegistration(registerDto)
+    activate UserRegistrationService
+    UserRegistrationService --> AccountController: (isValid: false, errors: ["Invalid data"])
+    deactivate UserRegistrationService
+    AccountController --> Client: 400 Bad Request
+    deactivate AccountController
+end
+
+group User Already Exists
+    Client -> AccountController: POST /api/account/register
+    activate AccountController
+    AccountController -> UserRegistrationService: ValidateRegistration(registerDto)
+    activate UserRegistrationService
+    UserRegistrationService -> Database: CheckUserExists(username)
+    Database --> UserRegistrationService: true
+    UserRegistrationService --> AccountController: (isValid: false, errors: ["User exists"])
+    deactivate UserRegistrationService
+    AccountController --> Client: 400 Bad Request
+    deactivate AccountController
+end
+
+group Database Error
+    Client -> AccountController: POST /api/account/register
+    activate AccountController
+    AccountController -> UserRegistrationService: ValidateRegistration(registerDto)
+    activate UserRegistrationService
+    UserRegistrationService -> Database: CheckUserExists(username)
+    Database --> UserRegistrationService: error
+    UserRegistrationService --> AccountController: throws Exception
+    AccountController --> Client: 500 Internal Server Error
+    deactivate UserRegistrationService
+    deactivate AccountController
+end
+
+@enduml

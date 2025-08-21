@@ -1,0 +1,66 @@
+stages:
+  - install
+  - lint
+  - build
+  - test
+
+install:
+  stage: install
+  image: node:22
+  script:
+    - cd ITM
+    - npm ci
+    - npx ng version
+  tags:
+    - hva
+  only:
+    - branches
+
+lint:
+  stage: lint
+  image: node:22
+  script:
+    - cd ITM
+    - npm ci
+    - npx ng lint --fix
+  tags:
+    - hva
+  only:
+    - branches
+
+build:
+  stage: build
+  image: node:22
+  dependencies:
+    - install
+  script:
+    - cd ITM
+    - touch src/environments/environment.development.ts src/environments/environment.ts
+    - cp src/environments/environment.development.template src/environments/environment.ts
+    - cp src/environments/environment.development.template src/environments/environment.development.ts
+    - npm ci
+    - npx ng build --configuration development
+  tags:
+    - hva
+  only:
+    - branches
+test:
+  stage: test
+  image: node:22
+  allow_failure: true
+  dependencies:
+    - install
+  before_script:
+    - apt-get update
+    - apt-get install -y firefox-esr
+  script:
+    - cd ITM
+    - touch src/environments/environment.development.ts src/environments/environment.ts
+    - cp src/environments/environment.development.template src/environments/environment.ts
+    - cp src/environments/environment.development.template src/environments/environment.development.ts
+    - npm ci
+    - npm run test:ci
+  tags:
+    - hva
+  only:
+    - branches

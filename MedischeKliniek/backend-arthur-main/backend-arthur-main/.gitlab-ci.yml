@@ -1,0 +1,39 @@
+image: docker:latest
+
+stages:
+  - build
+  - test
+
+variables:
+  IMAGE_NAME: school-backend
+
+build:
+  stage: build
+  services:
+    - docker:19.03.12-dind
+  script:
+    - docker build -t $IMAGE_NAME .
+    - docker save -o $IMAGE_NAME.tar $IMAGE_NAME
+  artifacts:
+    paths:
+      - $IMAGE_NAME.tar
+  only:
+    - merge_requests
+    - branches
+  tags:
+    - hva
+
+test:
+  stage: test
+  services:
+    - docker:19.03.12-dind
+  script:
+    - docker load -i $IMAGE_NAME.tar
+    - docker run --rm $IMAGE_NAME make test
+  dependencies:
+    - build
+  only:
+    - merge_requests
+    - branches
+  tags:
+    - hva

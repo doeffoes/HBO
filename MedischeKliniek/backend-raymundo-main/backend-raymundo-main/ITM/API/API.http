@@ -1,0 +1,55 @@
+@API_HostAddress = http://localhost:5188
+
+GET {{API_HostAddress}}/MedicalProfessional/111111111
+Accept: application/json
+
+###
+GET {{API_HostAddress}}/api/medicalrecord/patient/123456789
+Accept: application/json
+
+###
+
+POST {{API_HostAddress}}/api/account/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "username": "fbgboy",
+    "password": "examplePassword"
+}
+
+###
+
+POST {{API_HostAddress}}/api/account/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "bsn": 123412611,
+    "firstName": "dope",
+    "lastName": "gang",
+    "userName": "Joyboy",
+    "profilePicture": "profile.jpg",
+    "password": "examplePassword",
+    "phoneNumber": "1234567890",
+    "streetName": "Main St",
+    "addressNumber": "123",
+    "city": "Amsterdam",
+    "postalCode": "1234AB",
+    "countryOfResidence": "Netherlands",
+    "insurancePolicy": "Policy123",
+    "userType": "Patient",
+    "province": "Noord-Holland"
+}
+
+###
+
+GET  {{API_HostAddress}}/api/account/check-session
+Content-Type: application/json
+Cookie: SessionId=exampleSessionId
+
+### Controleer de sessie
+GET {{API_HostAddress}}/api/account/user
+Content-Type: application/json
+Cookie: SessionId=SessionId
+

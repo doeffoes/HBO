@@ -1,0 +1,21 @@
+<section class="patientClinic-panel-container">
+  <section>
+    <fa-icon [icon]="['fas', 'arrow-left']"></fa-icon>
+  </section>
+  <aside class="user-info" *ngIf="user">
+    <p class="user_name">{{ user.name }}</p>
+    <article class="img-side">
+      <img src="assets/user-avatar.png" alt="User Avatar" />
+    </article>
+    <p class="clinic_name">Klantnummer: {{ user.clientNumber }}</p>
+  </aside>
+
+  <section class="clinic-list">
+    <p class="clinic_name">Relevanten Klinieken waar u terecht kan</p>
+    <ul class="width_relevant" *ngIf="clinics">
+      <li *ngFor="let clinic of clinics">
+        <app-overview-card [clinic]="clinic"></app-overview-card>
+      </li>
+    </ul>
+  </section>
+</section>

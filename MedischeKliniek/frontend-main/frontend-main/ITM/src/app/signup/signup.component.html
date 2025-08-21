@@ -1,0 +1,109 @@
+<main class="container">
+  <article class="form">
+    <h2 class="signupText">Sign Up</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+      <section id="FormGroup">
+        <label for="bsn">BSN</label>
+        <input type="number" id="bsn" formControlName="bsn">
+        <aside *ngIf="submitted && data['bsn'].errors" class="errorMessage">
+          <p *ngIf="data['bsn'].errors['required']">BSN is required</p>
+          <p *ngIf="data['bsn'].errors['min']">BSN must be a positive number</p>
+        </aside>
+
+        <label for="firstName">First Name</label>
+        <input type="text" id="firstName" formControlName="firstName">
+        <aside *ngIf="submitted && data['firstName'].errors" class="errorMessage">
+          <p *ngIf="data['firstName'].errors['required']">First name is required</p>
+        </aside>
+
+        <label for="lastName">Last Name</label>
+        <input type="text" id="lastName" formControlName="lastName">
+        <aside *ngIf="submitted && data['lastName'].errors" class="errorMessage">
+          <p *ngIf="data['lastName'].errors['required']">Last name is required</p>
+        </aside>
+
+        <label for="userName">Username</label>
+        <input type="text" id="userName" formControlName="userName">
+        <aside *ngIf="submitted && data['userName'].errors" class="errorMessage">
+          <p *ngIf="data['userName'].errors['required']">Username is required</p>
+        </aside>
+
+        <label for="profilePicture">Profile Picture URL</label>
+        <input type="text" id="profilePicture" formControlName="profilePicture">
+
+        <label for="phoneNumber">Phone Number</label>
+        <input type="number" id="phoneNumber" formControlName="phoneNumber">
+        <aside *ngIf="submitted && data['phoneNumber'].errors" class="errorMessage">
+          <p *ngIf="data['phoneNumber'].errors['required']">Phone number is required</p>
+          <p *ngIf="data['phoneNumber'].errors['min']">Phone number must be a positive number</p>
+        </aside>
+
+        <label for="streetName">Street Name</label>
+        <input type="text" id="streetName" formControlName="streetName">
+        <aside *ngIf="submitted && data['streetName'].errors" class="errorMessage">
+          <p *ngIf="data['streetName'].errors['required']">Street name is required</p>
+        </aside>
+
+        <label for="addressNumber">Address Number</label>
+        <input type="text" id="addressNumber" formControlName="addressNumber">
+        <aside *ngIf="submitted && data['addressNumber'].errors" class="errorMessage">
+          <p *ngIf="data['addressNumber'].errors['required']">Address number is required</p>
+        </aside>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" formControlName="password">
+        <aside *ngIf="submitted && data['password'].errors" class="errorMessage">
+          <p *ngIf="data['password'].errors['required']">Password is required</p>
+          <p *ngIf="data['password'].errors['minlength']">Password must be at least 6 characters</p>
+        </aside>
+
+        <label for="city">City</label>
+        <input type="text" id="city" formControlName="city">
+        <aside *ngIf="submitted && data['city'].errors" class="errorMessage">
+          <p *ngIf="data['city'].errors['required']">City is required</p>
+        </aside>
+
+        <label for="postalCode">Postal Code</label>
+        <input type="text" id="postalCode" formControlName="postalCode">
+        <aside *ngIf="submitted && data['postalCode'].errors" class="errorMessage">
+          <p *ngIf="data['postalCode'].errors['required']">Postal code is required</p>
+        </aside>
+
+        <label for="countryOfResidence">Country of Residence</label>
+        <input type="text" id="countryOfResidence" formControlName="countryOfResidence">
+        <aside *ngIf="submitted && data['countryOfResidence'].errors" class="errorMessage">
+          <p *ngIf="data['countryOfResidence'].errors['required']">Country of residence is required</p>
+        </aside>
+
+        <label for="province">Province</label>
+        <input type="text" id="province" formControlName="province">
+        <aside *ngIf="submitted && data['province'].errors" class="errorMessage">
+          <p *ngIf="data['province'].errors['required']">Province is required</p>
+        </aside>
+
+        <label for="insurancePolicy">Insurance Policy</label>
+        <input type="text" id="insurancePolicy" formControlName="insurancePolicy">
+        <aside *ngIf="submitted && data['insurancePolicy'].errors" class="errorMessage">
+          <p *ngIf="data['insurancePolicy'].errors['required']">Insurance policy is required</p>
+        </aside>
+
+        <label for="userType">User Type</label>
+        <select id="userType" formControlName="userType">
+          <option value="Patient">Patient</option>
+          <option value="1">Medical Professional</option>
+          <option value="2">Dentist</option>
+          <option value="3">Admin</option>
+        </select>
+        <aside *ngIf="submitted && data['userType'].errors" class="errorMessage">
+          <p *ngIf="data['userType'].errors['required']">User type is required</p>
+        </aside>
+
+        <aside *ngIf="signupError" class="errorMessage">
+          {{ signupError }}
+        </aside>
+
+        <button type="submit" class="confirmButton">Sign Up</button>
+      </section>
+    </form>
+  </article>
+</main>

@@ -1,0 +1,82 @@
+@startuml ReviewController
+
+' Controllers
+class ReviewController {
+    -IReviewService _reviewService
+    +ReviewController(reviewService)
+    +Task<IActionResult> CreateReview(ReviewDto reviewDto)
+    +Task<IActionResult> GetMedicalProfessionals()
+    +Task<IActionResult> GetReviews(int bsn)
+}
+
+' Services
+interface IReviewService {
+    +Task<bool> CreateReview(Review reviewModel)
+    +Task<List<MedicalProfessionalDto>> GetMedicalProfessionals()
+    +Task<List<ReviewsDto>> GetReviews(int bsn)
+}
+
+' Domain Models
+class Review {
+    +int ReviewId
+    +DateTime DateOfReview
+    +string FirstName
+    +string LastName
+    +int MedicalProfessionalBSN
+    +string Message
+    +int Rating
+}
+
+class MedicalProfessional {
+    +int BSN
+    +string FirstName
+    +string LastName
+    +string Specialization
+    +int YearsOfExperience
+}
+
+class Patient {
+    +int BSN
+    +string FirstName
+    +string LastName
+    +DateTime DateOfBirth
+}
+
+' DTOs
+class ReviewDto {
+    +int ReviewId
+    +DateTime DateOfReview
+    +string FirstName
+    +string LastName
+    +int MedicalProfessionalBSN
+    +string Message
+    +int Rating
+}
+
+class MedicalProfessionalDto {
+    +int BSN
+    +string FirstName
+    +string LastName
+    +string Specialization
+    +int YearsOfExperience
+}
+
+class ReviewsDto {
+    +int ReviewId
+    +DateTime DateOfReview
+    +string FirstName
+    +string LastName
+    +int MedicalProfessionalBSN
+    +string Message
+    +int Rating
+}
+
+' Relationships using proper PlantUML syntax
+ReviewController --> IReviewService
+IReviewService ..> Review
+IReviewService ..> MedicalProfessional
+IReviewService ..> ReviewsDto
+Review --> ReviewDto
+MedicalProfessional --> MedicalProfessionalDto
+
+@enduml

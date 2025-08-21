@@ -1,0 +1,33 @@
+<section *ngIf="errorMessage" class="container">
+    <p class="error-message">{{ errorMessage }}</p>
+</section>
+
+<ng-container *ngIf="!errorMessage">
+    <h2>Mijn Professionals</h2>
+    <section class="container">
+        <ul class="professional-list">
+            <li *ngFor="let professional of professionals">
+                <button class="clinic-card" (click)="onselect(professional)" tabindex="0">
+                    <figure class="clinic-image">
+                        <img src="assets/clinic-placeholder.png" alt="Clinic Image">
+                    </figure>
+                    <section class="professional-info">
+                        <a [routerLink]="['/professionals', professional.lastName]">
+                            {{ professional.firstName }} - {{ professional.lastName }}
+                        </a>
+                    </section>
+                </button>
+            </li>
+        </ul>
+
+        <!-- Details van de geselecteerde professionals -->
+        <aside *ngIf="selectedProfessional" class="professional-details">
+            <h2>Details van {{ selectedProfessional.lastName }}</h2>
+            <p><strong>Specialisatie:</strong> {{ selectedProfessional.specialties }}</p>
+            <p><strong>Email:</strong> {{ selectedProfessional.contactEmail }}</p>
+            <p><strong>Phone:</strong> {{ selectedProfessional.officePhone }}</p>
+            <p><strong>rating:</strong> {{ selectedProfessional.reviewRating }}</p>
+            <!-- Voeg hier meer velden toe indien nodig -->
+        </aside>
+    </section>
+</ng-container>

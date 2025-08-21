@@ -1,0 +1,142 @@
+.input-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-icon {
+  width: 1.2rem;
+  height: 1.1rem;
+  stroke-width: 1.5;
+  background-color: white;
+  padding: 1rem;
+  border-top-left-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+}
+
+.input-field {
+  border: none;
+  height: 3rem;
+  width: 38rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-top-right-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+}
+
+.header-text {
+  color: white;
+  margin-left: 3rem;
+}
+
+.main-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4rem;
+  place-items: center;
+}
+
+@media (max-width: 1500px) {
+  .main-body {
+    grid-template-columns: 1fr;
+  }
+}
+.medication-widget {
+  position: relative;
+  color: white;
+  padding: 1rem;
+  background-color: #5a968a;
+  border-radius: 1rem;
+}
+
+.outer-medication-widget {
+  margin: 3rem;
+  width: 40rem;
+  background-color: white;
+  border-radius: 1rem;
+
+  padding-left: 0.5rem;
+  padding-top: 0.5rem;
+  padding-right: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.expand-icon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2rem;
+}
+
+.medication-icon {
+  width: 2rem;
+  fill: white;
+}
+
+.medication-container {
+  display: flex;
+  gap: 1rem;
+}
+
+.medication-header {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.medication-info {
+  margin: 0;
+  margin-top: 1rem;
+  padding: 0;
+  line-height: 0.5;
+}
+
+.hospital-name {
+  font-style: italic;
+}
+
+.medication-dossage-container {
+  display: flex;
+  gap: 1 rem;
+  margin-top: 1rem;
+}
+
+.medication-text {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.under-section {
+  margin-top: 10 rem;
+  display: flex;
+}
+
+.agenda-icon {
+  width: 1.5rem;
+}
+
+.arrow-icon {
+  width: 1.5rem;
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+}
+
+.medication-traject-container {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.doctor-icon {
+  width: 1rem;
+  fill: #ffffff;
+}
+
+.doctor-container {
+  display: flex;
+  margin-left: auto;
+  gap: 0.5rem;
+}
+
+.debug {
+  border-style: dashed;
+}

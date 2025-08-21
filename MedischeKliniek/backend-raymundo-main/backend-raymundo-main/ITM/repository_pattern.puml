@@ -1,0 +1,35 @@
+@startuml RepositoryPattern
+!define ENTITY(x) class x << (E,#FFAAAA) >>
+!define REPOSITORY(x) class x << (R,#FFFFAA) >>
+
+package "Domain Layer" {
+    ENTITY(User)
+    ENTITY(Patient)
+    ENTITY(MedicalProfessional)
+    ENTITY(MedicalRecord)
+}
+
+package "Data Access Layer" {
+    REPOSITORY(UserRepository) {
+        +Task<User?> GetUserByUsername(string username)
+    }
+
+    REPOSITORY(PasswordRepository) {
+        +Task<Password?> GetPasswordByBsn(int bsn)
+    }
+
+    REPOSITORY(MedicalRecordRepository) {
+        +Task<MedicalRecord?> GetMedicalRecordByPatientBSN(int patientBSN)
+        +Task<List<MedicalRecord>> GetAllMedicalRecords()
+    }
+
+    REPOSITORY(MedicalProfessionalRepository) {
+        +Task<List<MedicalProfessional>> GetMedicalProfessionalsByPatientBSN(int patientBSN)
+    }
+}
+
+UserRepository --> User
+PasswordRepository --> User
+MedicalRecordRepository --> MedicalRecord
+MedicalProfessionalRepository --> MedicalProfessional
+@enduml

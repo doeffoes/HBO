@@ -1,0 +1,18 @@
+<div class="container">
+  <div class="search-bar">
+    <input type="text" placeholder="Search..." [(ngModel)]="searchQuery">
+    <button (click)="addGraph()">Add</button>
+  </div>
+  <div *ngFor="let graph of graphs" class="item">
+    <h2>{{ graph.title }}</h2>
+    <div class="graph-placeholder"></div>
+    <p class="data-source">Bron: {{ graph.source }}</p>
+    <p class="last-updated">Laatst bijgewerkt: {{ graph.lastUpdated }}</p>
+    <p class="warning" *ngIf="graph.type === 'bmi' && (graph.value! > 25 || graph.value! < 18.5)">
+      Waarschuwing: BMI buiten normaal bereik!
+    </p>
+    <p class="warning" *ngIf="graph.type === 'bloeddruk' && (graph.systolic! > 140 || graph.diastolic! > 90)">
+      Waarschuwing: Bloeddruk buiten normaal bereik!
+    </p>
+  </div>
+</div>

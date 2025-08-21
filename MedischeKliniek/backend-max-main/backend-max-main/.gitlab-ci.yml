@@ -1,0 +1,34 @@
+image: mcr.microsoft.com/dotnet/sdk:8.0
+
+stages:
+  - build
+  - test
+
+variables:
+  BUILD_DIR: build
+  TEST_DIR: test-results
+
+build:
+  stage: build
+  script:
+    - echo "Building the project..."
+    - dotnet restore
+    - dotnet build --configuration Release --output $BUILD_DIR
+  artifacts:
+    paths:
+      - $BUILD_DIR
+  tags:
+    - hva
+
+test:
+  stage: test
+  script:
+    - echo "Running tests..."
+    - dotnet test --logger "trx;LogFileName=$TEST_DIR/test-results.trx"
+  artifacts:
+    paths:
+      - $TEST_DIR
+  dependencies:
+    - build
+  tags:
+    - hva

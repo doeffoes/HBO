@@ -1,0 +1,85 @@
+<main class="table-container">
+    <header *ngIf="!errorMessage" class="greeting">
+        <h1 *ngIf="medicalRecord">Welkom, {{ medicalRecord.patientName }}</h1>
+    </header>
+    <nav *ngIf="!errorMessage" class="tabs">
+        <button class="tab" [class.active]="isActiveTab('patientInformation')"
+            (click)="activeTab = 'patientInformation'">
+            Patient Information
+        </button>
+        <button class="tab" [class.active]="isActiveTab('healthProblems')" (click)="activeTab = 'healthProblems'">
+            Health problems
+        </button>
+        <button class="tab" [class.active]="isActiveTab('medications')" (click)="activeTab = 'medications'">
+            Medications
+        </button>
+        <button class="tab" [class.active]="isActiveTab('allergies')" (click)="activeTab = 'allergies'">
+            Allergies
+        </button>
+        <button class="tab" [class.active]="isActiveTab('vaccins')" (click)="activeTab = 'vaccins'">
+            Vaccins
+        </button>
+    </nav>
+
+    <section *ngIf="errorMessage" class="error-message">
+        <p>{{ errorMessage }}</p>
+    </section>
+
+    <ng-container *ngIf="!errorMessage && medicalRecord">
+        <section *ngIf="isActiveTab('patientInformation')" id="patient-information-section"
+            aria-labelledby="patient-information-tab">
+            <header>
+                <h2 id="patient-information-tab">Info</h2>
+            </header>
+            <article>
+                <ul>
+                    <li><strong>Your name:</strong> {{ medicalRecord.patientName }}</li>
+                    <li><strong>Primary medical professional:</strong> {{ medicalRecord.medicalProfessionalName }}</li>
+                    <li><strong>Diagnosis:</strong> {{ medicalRecord.diagnosis }}</li>
+                    <li><strong>Medical History:</strong> {{ medicalRecord.medicationsPrescribed }}</li>
+                </ul>
+            </article>
+        </section>
+
+        <section *ngIf="isActiveTab('healthProblems')" id="health-problems-section"
+            aria-labelledby="health-problems-tab">
+            <header>
+                <h2 id="health-problems-tab">Health Problems</h2>
+            </header>
+            <article>
+                <ul>
+                    <li><strong>Main problem:</strong> {{ medicalRecord.diagnosis }}</li>
+                </ul>
+            </article>
+        </section>
+
+        <section *ngIf="isActiveTab('medications')" id="medications-section" aria-labelledby="medications-tab">
+            <header>
+                <h2 id="medications-tab">Medications</h2>
+            </header>
+            <article>
+                <ul>
+                    <li><strong>Medications Prescribed:</strong> {{ medicalRecord.medicationsPrescribed }}</li>
+                </ul>
+            </article>
+        </section>
+
+        <section *ngIf="isActiveTab('allergies')" id="allergies-section" aria-labelledby="allergies-tab">
+            <header>
+                <h2 id="allergies-tab">Allergies</h2>
+            </header>
+            <article>
+                <p>You have no allergies</p>
+            </article>
+        </section>
+
+        <section *ngIf="isActiveTab('vaccins')" id="vaccins-section" aria-labelledby="vaccins-tab">
+            <header>
+                <h2 id="vaccins-tab">Vaccins</h2>
+            </header>
+            <article>
+                <p>You have no vaccinations</p>
+            </article>
+        </section>
+    </ng-container>
+</main>

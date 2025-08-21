@@ -1,0 +1,55 @@
+@startuml AccountController
+
+' Controllers
+class AccountController {
+    -IAuthenticationService _authService
+    -ISessionService _sessionService
+    -IUserRegistrationService _registrationService
+    +AccountController(authService, sessionService, registrationService)
+    +Task<IActionResult> Login()
+    +Task<IActionResult> Register()
+    +IActionResult CheckSession()
+}
+
+' Services
+interface IAuthenticationService {
+    +Task<(bool isValid, ErrorResponse error)> ValidateLoginRequest()
+    +Task<(AppUser user, string token, string errorCode)> AuthenticateUser()
+    +Task SetupUserAuthentication()
+}
+
+interface ISessionService {
+    +Task<string> CreateSessionAsync(AppUser user)
+    +Task<(bool isValid, UserType? userType)> ValidateAndGetSession(string sessionId)
+    +Task ExtendSession(string sessionId)
+}
+
+interface IUserRegistrationService {
+    +Task<(bool isValid, IEnumerable<string> errors)> ValidateRegistration()
+    +Task<AppUser?> RegisterUser(AppUser appUser, string password)
+}
+
+' Domain Models
+class AppUser {
+    +int BSN
+    +string UserName
+    +UserType UserType
+}
+
+class Session {
+    +string SessionId
+    +int BSN
+    +DateTime SessionEnd
+    +string UserName
+}
+
+' Relationships using proper PlantUML syntax
+AccountController --> IAuthenticationService
+AccountController --> ISessionService
+AccountController --> IUserRegistrationService
+IAuthenticationService ..> AppUser
+ISessionService ..> Session
+IUserRegistrationService ..> AppUser
+Session --* AppUser
+
+@enduml

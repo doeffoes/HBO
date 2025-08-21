@@ -1,0 +1,53 @@
+image: mcr.microsoft.com/dotnet/sdk:8.0
+# Define the stages of the pipeline
+stages:
+  - build
+  - test
+
+# Define the build job
+build_job:
+  stage: build
+  tags:
+    - hva
+  script:
+    - echo "Building the project..."
+    - dotnet restore ITM/ITM.sln  # Restore NuGet packages
+    - dotnet build ITM/ITM.sln --configuration Release  # Build the project in Release mode
+  artifacts:
+    paths:
+      - ITM/API/bin/Release/
+      - ITM/Service/bin/Release/
+      - ITM/DataAccess/bin/Release/
+      - ITM/DTOs/bin/Release/
+      - ITM/TestCases/UnitTest/bin/Release/
+      - ITM/TestCases/IntegrationTest/bin/Release/
+      - ITM/TestCases/MonkeyTest/bin/Release/
+    expire_in: 1 week  # Save GitLab server space
+
+# Define the test job
+test_job:
+  stage: test
+  tags:
+    - hva
+  script:
+    - echo "Running tests..."
+    - dotnet test ITM/TestCases/UnitTest/UnitTest.csproj --logger "trx;LogFileName=test_results.trx"  # Run tests and generate test results
+    - echo "Running integration tests..."
+    - dotnet test ITM/TestCases/IntegrationTest/IntegrationTest.csproj --logger "trx;LogFileName=integration_test_results.trx"  # Run integration tests and generate test results
+  artifacts:
+    when: always  # Save test results even when the task fails
+    paths:
+      - ITM/TestCases/UnitTest/TestResults/
+      - ITM/TestCases/IntegrationTest/TestResults/
+    expire_in: 1 week  # Save GitLab server space
+  dependencies:
+    - build_job
+
+# Define the monkey test job
+monkey_test_job:
+  stage: test
+  tags:
+    - hva
+  script:
+    - echo "Running monkey tests..."
+    - dotnet test ITM/TestCases/MonkeyTest/MonkeyTest.csproj --configuration Release

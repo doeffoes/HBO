@@ -1,0 +1,147 @@
+.clinic-card {
+    display: flex;
+    align-items: flex-start;
+    background-color: #5ba19b;
+    padding: 15px;
+    /* Verminderde padding voor een kleinere kaart */
+    margin-bottom: 20px;
+    margin-left: 50px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    color: #ffffff;
+    font-family: 'Inria Sans', sans-serif;
+    transition: transform 0.2s;
+    width: 100%;
+    /* Volledige breedte gebruiken */
+    max-width: 400px;
+    /* Max breedte voor een kleinere kaart */
+}
+
+.clinic-card:hover {
+    transform: scale(1.02);
+}
+
+.clinic-image {
+    flex-shrink: 0;
+    width: 70px;
+    /* Verminderde breedte van de afbeelding */
+    height: 70px;
+    /* Verminderde hoogte van de afbeelding */
+    background-color: #344e41;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-right: 15px;
+    /* Verminderde marge rechts */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.clinic-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.professional-info {
+    flex-grow: 1;
+    /* Zorg ervoor dat de tekst de resterende ruimte in de kaart opvult */
+}
+
+.professional-info a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.1rem;
+}
+
+/* Nieuwe elementen voor de layout */
+.container {
+    display: flex;
+    flex-direction: column;
+    /* Standaard kolomrichting voor mobiele apparaten */
+    width: 100%;
+    /* Volledige breedte gebruiken */
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    /* Zorgt ervoor dat de container de volledige hoogte van het scherm inneemt */
+}
+
+.error-message {
+    color: red;
+    font-weight: bold;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+    /* Centreert de tekst in de foutmelding */
+    width: 100%;
+    /* Zorgt ervoor dat de foutmelding de volledige breedte inneemt */
+    max-width: 800px;
+    /* Beperkt de maximale breedte van de foutmelding */
+    position: absolute;
+    /* Maakt de foutmelding absoluut gepositioneerd */
+    top: 60px;
+}
+
+.professional-list {
+    list-style-type: none;
+    /* Geen opsommingstekens */
+    padding: 0;
+    /* Geen padding */
+    margin-right: 0;
+    /* Geen marge op mobiele apparaten */
+    margin-bottom: 20px;
+    /* Ruimte onder de lijst op mobiele apparaten */
+    flex: 1;
+    /* Zorg ervoor dat de lijst de beschikbare ruimte opvult */
+}
+
+@media (min-width: 768px) {
+    .container {
+        flex-direction: row;
+        /* Wijzig naar rijrichting voor grotere schermen */
+    }
+
+    .professional-list {
+        margin-right: 20px;
+        /* Ruimte tussen de lijst en details op grotere schermen */
+        margin-bottom: 0;
+        /* Geen marge onder de lijst op grotere schermen */
+    }
+
+    .clinic-card {
+        width: 100%;
+        /* Volledige breedte gebruiken in lijst */
+        max-width: 400px;
+        /* Max breedte voor een kleinere kaart */
+    }
+
+    .professional-details {
+        margin-left: 20px;
+        /* Ruimte tussen lijst en details */
+    }
+}
+
+/* Stijlen voor de details van de geselecteerde professional */
+.professional-details {
+    flex: 1;
+    /* Zorg ervoor dat de details de beschikbare ruimte opvullen */
+    border: 1px solid #ccc;
+    /* Rand voor de details sectie */
+    border-radius: 8px;
+    /* Hoekafgerond */
+    padding: 10px;
+    /* Padding binnen de details sectie */
+    margin-right: 100px;
+    background-color: #f9f9f9;
+    /* Achtergrondkleur voor details */
+    margin-left: 0;
+    /* Geen marge op mobiele apparaten */
+    max-width: 600px;
+    /* Max breedte voor de details sectie */
+    /* Zorg ervoor dat de details minder breed zijn */
+    max-height: 400px;
+}

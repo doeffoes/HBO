@@ -1,0 +1,162 @@
+<h1 class="header-text">medication</h1>
+<section class="input-section">
+  <svg
+    class="search-icon"
+    data-slot="icon"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+    ></path>
+  </svg>
+  <input
+    placeholder="Zoek medicatie..."
+    class="input-field"
+    type="text"
+    (input)="onSearchInput($event)"
+  />
+</section>
+<main class="main-body">
+  <article
+    *ngFor="let medication of medications"
+    class="outer-medication-widget"
+  >
+    <main class="medication-widget">
+      <section class="medication-container">
+        <svg
+          data-slot="icon"
+          fill="none"
+          stroke-width="1.5"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          class="expand-icon"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="m4.5 15.75 7.5-7.5 7.5 7.5"
+          ></path>
+        </svg>
+        <svg
+          viewBox="110 -10 300 530"
+          xmlns="http://www.w3.org/2000/svg"
+          class="medication-icon"
+        >
+          <path
+            d="M401.232,178.711l-63.822-75.578h18.015c6.888,0,12.47-5.583,12.47-12.47V12.47c0-6.888-5.582-12.47-12.47-12.47H156.576
+            c-6.888,0-12.47,5.582-12.47,12.47v78.192c0,6.887,5.582,12.47,12.47,12.47h18.013l-63.822,75.578
+            c-1.9,2.251-2.943,5.099-2.943,8.046c0,14.625,0,302.44,0,312.772c0,6.887,5.583,12.47,12.47,12.47h271.408
+            c6.888,0,12.47-5.583,12.47-12.47c0-16.572,0-300.944,0-312.772C404.175,183.812,403.132,180.962,401.232,178.711z
+            M169.046,78.192V24.94h173.909v53.252C309.454,78.192,206.887,78.192,169.046,78.192z M379.235,487.06H132.767v-59.682h246.468
+            V487.06z M379.235,402.438H132.767V260.07h246.468V402.438z M379.235,235.13H132.767v-43.813l74.468-88.185h97.532l74.468,88.185
+            V235.13z"
+          />
+          <path
+            d="M214.86,347.555h20.118c2.609,0,4.724,2.115,4.724,4.724v20.118c0,2.609,2.115,4.724,4.724,4.724h23.151
+            c2.609,0,4.724-2.115,4.724-4.724v-20.118c0-2.609,2.115-4.724,4.725-4.724h20.118c2.609,0,4.724-2.115,4.724-4.724V319.68
+            c0-2.609-2.115-4.724-4.724-4.724h-20.118c-2.609,0-4.725-2.115-4.725-4.724v-20.118c0-2.609-2.115-4.724-4.724-4.724h-23.151
+            c-2.609,0-4.724,2.115-4.724,4.724v20.118c0,2.609-2.115,4.724-4.724,4.724H214.86c-2.609,0-4.724,2.115-4.724,4.724v23.151
+            C210.136,345.44,212.251,347.555,214.86,347.555z"
+          />
+        </svg>
+        <div class="medication-info">
+          <b class="medication-header">{{ medication.name }}</b>
+          <p class="hospital-name">{{ medication.pharmacy_information }}</p>
+        </div>
+      </section>
+      <section class="medication-dossage-container">
+        <p>
+          <strong>Dosis: </strong>{{ medication.dosage }}
+          {{ medication.frequency }} for {{ medication.duration }}.
+        </p>
+      </section>
+      <section class="under-section">
+        <section class="medication-traject-container">
+          <svg
+            data-slot="icon"
+            fill="none"
+            stroke-width="1.5"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="agenda-icon"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"
+            ></path>
+          </svg>
+          <p>{{ medication.start_traject | date : "yyyy-MM-dd" }}</p>
+          <svg
+            data-slot="icon"
+            fill="none"
+            stroke-width="1.5"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="arrow-icon"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3"
+            ></path>
+          </svg>
+          <svg
+            data-slot="icon"
+            fill="none"
+            stroke-width="1.5"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            class="agenda-icon"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"
+            ></path>
+          </svg>
+          <p>{{ medication.end_traject | date : "yyyy-MM-dd" }}</p>
+        </section>
+        <section class="doctor-container">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+            version="1.1"
+            viewBox="10 0 70 90"
+            xml:space="preserve"
+            class="doctor-icon"
+          >
+            <path
+              d="M 45 40.375 L 45 40.375 c -9.415 0 -17.118 -7.703 -17.118 -17.118 v -6.139 C 27.882 7.703 35.585 0 45 0 h 0 c 9.415 0 17.118 7.703 17.118 17.118 v 6.139 C 62.118 32.672 54.415 40.375 45 40.375 z"
+              transform=" matrix(1 0 0 1 0 0) "
+              stroke-linecap="round"
+            />
+            <path
+              d="M 55.078 42.803 L 45 54.44 L 34.922 42.803 c -12.728 2.118 -22.513 13.239 -22.513 26.544 v 17.707 c 0 1.621 1.326 2.946 2.946 2.946 h 59.29 c 1.621 0 2.946 -1.326 2.946 -2.946 V 69.346 C 77.591 56.042 67.805 44.921 55.078 42.803 z M 67.204 76.875 c 0 0.667 -0.541 1.208 -1.208 1.208 h -3.877 v 3.877 c 0 0.667 -0.541 1.208 -1.208 1.208 H 56.73 c -0.667 0 -1.208 -0.541 -1.208 -1.208 v -3.877 h -3.877 c -0.667 0 -1.208 -0.541 -1.208 -1.208 v -4.179 c 0 -0.667 0.541 -1.208 1.208 -1.208 h 3.877 V 67.61 c 0 -0.667 0.541 -1.208 1.208 -1.208 h 4.179 c 0.667 0 1.208 0.541 1.208 1.208 v 3.877 h 3.877 c 0.667 0 1.208 0.541 1.208 1.208 V 76.875 z"
+              transform=" matrix(1 0 0 1 0 0) "
+              stroke-linecap="round"
+            />
+          </svg>
+          <p>
+            .{{ medication.first_name_medical_professional[0] | uppercase }}
+            {{ medication.last_name_medical_professional }}
+          </p>
+        </section>
+      </section>
+    </main>
+  </article>
+</main>

@@ -1,0 +1,16 @@
+@startuml Register Sequence Diagram
+actor User
+participant AccountController
+participant AccountService
+participant UserService
+participant AppDbContext
+
+User -> AccountController: Register(RegisterDTO)
+AccountController -> AccountService: RegisterUser(User, password)
+AccountService -> UserService: RegisterUserAsync(User, password)
+UserService -> AppDbContext: SaveChangesAsync()
+AppDbContext --> UserService: User
+UserService --> AccountService: User
+AccountService --> AccountController: User
+AccountController --> User: User
+@enduml

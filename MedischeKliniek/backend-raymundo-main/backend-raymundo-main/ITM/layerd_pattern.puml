@@ -1,0 +1,59 @@
+@startuml LayeredPattern
+!define ENTITY(x) class x << (E,#FFAAAA) >>
+!define SERVICE(x) class x << (S,#AAFFAA) >>
+!define CONTROLLER(x) class x << (C,#AAAAFF) >>
+!define REPOSITORY(x) class x << (R,#FFFFAA) >>
+
+package "Presentation Layer" {
+    CONTROLLER(AccountController)
+    CONTROLLER(MedicalRecordController)
+    CONTROLLER(MedicalProfessionalController)
+}
+
+package "Service Layer" {
+    SERVICE(UserService)
+    SERVICE(AccountService)
+    SERVICE(MedicalRecordService)
+    SERVICE(MedicalProfessionalService)
+    SERVICE(PasswordHasherService)
+    SERVICE(SessionService)
+}
+
+package "Data Access Layer" {
+    REPOSITORY(UserRepository)
+    REPOSITORY(PasswordRepository)
+    REPOSITORY(MedicalRecordRepository)
+    REPOSITORY(MedicalProfessionalRepository)
+    REPOSITORY(SessionRepository)
+}
+
+package "Domain Layer" {
+    ENTITY(User)
+    ENTITY(Patient)
+    ENTITY(MedicalProfessional)
+    ENTITY(MedicalRecord)
+    ENTITY(Referral)
+    ENTITY(Appointment)
+    ENTITY(GpNote)
+    ENTITY(MedicalTest)
+    ENTITY(DentalProcedure)
+    ENTITY(DentalRecord)
+    ENTITY(PatientMessage)
+}
+
+' Presentation Layer interactions
+AccountController --> AccountService
+MedicalRecordController --> MedicalRecordService
+MedicalProfessionalController --> MedicalProfessionalService
+
+' Service Layer interactions
+UserService --> UserRepository
+UserService --> PasswordRepository
+AccountService --> UserService
+AccountService --> PasswordHasherService
+AccountService --> SessionService
+MedicalRecordService --> MedicalRecordRepository
+MedicalProfessionalService --> MedicalProfessionalRepository
+SessionService --> SessionRepository
+
+@enduml

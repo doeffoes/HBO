@@ -1,0 +1,105 @@
+<section class="container">
+    <!-- Header Section -->
+    <section class="header-row">
+        <section class="header-box">
+            <label for="personalName">Personal data record of:</label>
+            <input type="text" id="personalName" placeholder="Enter Name" [value]="personalName" disabled>
+        </section>
+        <section class="header-box">
+            <label for="age">Age:</label>
+            <input type="text" id="age" placeholder="Enter Age" [value]="age" disabled>
+        </section>
+    </section>
+
+    <section class="header-row">
+        <section class="header-box-wide">
+            <label for="address">Address:</label>
+            <input type="text" id="address" placeholder="Enter Address" [value]="address" disabled>
+        </section>
+        <section class="header-box-wide">
+            <label for="phoneNumber">Phone Number:</label>
+            <input type="text" id="phoneNumber" placeholder="Enter Phone Number" [value]="phoneNumber" disabled>
+        </section>
+    </section>
+
+    <section class="header-row">
+        <section class="header-box-wide">
+            <label for="email">E-Mail:</label>
+            <input type="text" id="email" placeholder="Enter Email" [value]="email" disabled>
+        </section>
+        <section class="header-box-wide">
+            <label for="primaryLanguage">Primary Language:</label>
+            <input type="text" id="primaryLanguage" placeholder="Enter Primary Language" [value]="primaryLanguage" disabled>
+        </section>
+        <section class="header-box">
+            <label for="dateUpdated">Date Record Updated:</label>
+            <input type="text" id="dateUpdated" placeholder="Enter Date (dd-mm-yyyy)" [value]="dateUpdated" disabled>
+        </section>
+    </section>
+
+    <!-- Main Form Section -->
+    <section class="row">
+        <section class="box">
+            <label for="emergencyContactName">Emergency Contact:</label>
+            <input type="text" id="emergencyContactName" placeholder="Enter Name" value="Koevoet" disabled>
+            <input type="text" id="emergencyContactPhone" placeholder="Enter Phone number" value="0678430182" disabled>
+
+            <!-- Relationship Checkboxes -->
+            <fieldset>
+                <legend>Relationship:</legend>
+                <section class="checkbox-group">
+                    <label><input type="checkbox" id="relation-wife" disabled> Wife</label>
+                    <label><input type="checkbox" id="relation-husband" disabled> Husband</label>
+                    <label><input type="checkbox" id="relation-daughter" disabled> Daughter</label>
+                    <label><input type="checkbox" id="relation-son" disabled> Son</label>
+                    <label><input type="checkbox" id="relation-partner" disabled> Partner</label>
+                    <label><input type="checkbox" id="relation-other" disabled> Other</label>
+                </section>
+            </fieldset>
+        </section>
+
+        <section class="box">
+            <label for="proxy1Name">Health Care Proxy #1:</label>
+            <input type="text" id="proxy1Name" placeholder="Enter Name" value="Klaas" disabled>
+            <input type="text" id="proxy1Phone" placeholder="Enter Phone number" value="0611782019" disabled>
+            <input type="text" id="proxy1Relationship" placeholder="Enter Relationship" value="Husband" disabled>
+        </section>
+
+        <section class="box">
+            <label for="proxy2Name">Health Care Proxy #2:</label>
+            <input type="text" id="proxy2Name" placeholder="Enter Name" value="Geertruida" disabled>
+            <input type="text" id="proxy2Phone" placeholder="Enter Phone number" value="0611782019" disabled>
+            <input type="text" id="proxy2Relationship" placeholder="Enter Relationship" value="Wife" disabled>
+        </section>
+    </section>
+
+    <section class="row">
+        <section class="box">
+            <label for="primaryDoctorName">Primary Doctor:</label>
+            <input type="text" id="primaryDoctorName" placeholder="Enter Name" value="Dr Jackson" disabled>
+            <input type="text" id="primaryDoctorPhone" placeholder="Enter Phone number" value="911" disabled>
+            <input type="text" id="primaryDoctorLastSeen" placeholder="Enter Date Last Seen (dd/mm/yyyy)" value="24/7/2023" disabled>
+        </section>
+
+        <section class="box">
+            <label for="specialistDoctorName">Specialist Doctor:</label>
+            <input type="text" id="specialistDoctorName" placeholder="Enter Name" value="Dr Poepoe" disabled>
+            <input type="text" id="specialistDoctorPhone" placeholder="Enter Phone number" value="911" disabled>
+            <input type="text" id="specialistDoctorLastSeen" placeholder="Enter Date Last Seen (dd/mm/yyyy)" value="28/9/2023" disabled>
+            <input type="text" id="specialistDoctorReason" placeholder="Enter Reason" value="Broken Leg" disabled>
+        </section>
+
+        <section class="box">
+            <label for="otherDoctorName">Other Doctor:</label>
+            <input type="text" id="otherDoctorName" placeholder="Enter Name" value="Dr Koevoet" disabled>
+            <input type="text" id="otherDoctorPhone" placeholder="Enter Phone number" value="911" disabled>
+            <input type="text" id="otherDoctorLastSeen" placeholder="Enter Date Last Seen (dd/mm/yyyy)" value="28-9-2022" disabled>
+            <input type="text" id="otherDoctorReason" placeholder="Enter Reason" value="Famke fell off the roof" disabled>
+        </section>
+    </section>
+
+    <!-- Edit Button -->
+    <section class="button-container">
+        <button class="edit-button">Wijzigen</button>
+    </section>
+</section>

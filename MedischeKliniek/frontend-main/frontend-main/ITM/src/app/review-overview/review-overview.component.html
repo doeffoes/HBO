@@ -1,0 +1,53 @@
+<main class="profile-page">
+  <!-- Header Section -->
+  <header class="profile-header">
+    <section>
+      <fa-icon [icon]="['fas', 'arrow-left']"></fa-icon>
+    </section>
+    <figure class="avatar"></figure>
+    <section class="profile-info">
+      <section class="profile-details">
+        <h1 *ngIf="selectedDoctor">Dr. {{ selectedDoctor.user.firstName }} {{ selectedDoctor.user.lastName }}</h1>
+        <p class="average-rating">Gemiddelde rating:</p>
+      </section>
+      <section>
+        <p class="rating" *ngIf="selectedDoctor">⭐ {{ averageRating | number:'1.1-1' }} stars</p>
+      </section>
+    </section>
+  </header>
+
+  <!-- Reviews Section -->
+  <section class="reviews-section">
+    <section class="inline-reviews">
+      <label for="professional">Doctor</label>
+      <select
+        id="professional"
+        [(ngModel)]="bsn"
+        (change)="onDoctorSelected($event)"
+      >
+        <option value="">Select Doctor</option>
+        <option
+          *ngFor="let doctor of medicalProfessionals"
+          [value]="doctor.user.bsn"
+        >
+          Dr. {{ doctor.user.lastName }}
+        </option>
+      </select>
+    </section>
+    <h2>Beoordelingen van andere klanten</h2>
+
+    <p *ngIf="reviews.length === 0" class="no-reviews-message">
+      No reviews found
+    </p>
+
+    <section class="reviews-container">
+      <!-- Repeatable Review Card -->
+      <article class="review-card" *ngFor="let review of reviews">
+        <h3>{{ review.firstname }}</h3>
+        <p class="stars">⭐ {{ review.rating }}</p>
+        <p class="review-text">{{ review.message }}</p>
+        <p class="review-date">{{ review.formattedDate }}</p>
+      </article>
+    </section>
+  </section>
+</main>

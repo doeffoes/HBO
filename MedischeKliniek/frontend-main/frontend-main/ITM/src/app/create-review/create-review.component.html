@@ -1,0 +1,81 @@
+<main class="review-container">
+
+  <header>
+    <h2>Beoordeel je ervaring met Dr. Peter</h2>
+  </header>
+
+  <article class="review-box">
+
+    <form class="form-review" [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
+      <section class="form-section">
+        <section class="inline-name">
+          <fieldset class="form-group">
+            <label for="firstname">Firstname</label>
+            <input type="text" id="firstname" formControlName="firstname" placeholder="Firstname" />
+            <small *ngIf="reviewForm.get('firstname')?.invalid && reviewForm.get('firstname')?.touched"
+              style="color: red;">
+              Firstname is required
+            </small>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <label for="lastname">Lastname</label>
+            <input type="text" id="lastname" formControlName="lastname" placeholder="Lastname" />
+            <small *ngIf="reviewForm.get('lastname')?.invalid && reviewForm.get('lastname')?.touched"
+              style="color: red;">
+              Lastname is required
+            </small>
+          </fieldset>
+        </section>
+
+        <section class="inline-rating-date">
+          <fieldset class="form-group">
+            <label for="rating">Rating</label>
+            <select id="rating" formControlName="rating">
+              <option value="">Select Rating</option>
+              <option *ngFor="let rate of [1, 2, 3, 4, 5]" [value]="rate">{{ rate }}</option>
+            </select>
+            <small *ngIf="reviewForm.get('rating')?.invalid && reviewForm.get('rating')?.touched" style="color: red;">
+              Rating is required
+            </small>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <label for="BSN">BSN</label>
+            <input type="number" id="BSN" formControlName="BSN" placeholder="BSN Number" />
+            <small *ngIf="reviewForm.get('BSN')?.invalid && reviewForm.get('BSN')?.touched" style="color: red;">
+              BSN is required
+            </small>
+          </fieldset>
+        </section>
+
+        <fieldset class="form-group">
+          <label for="professional">Doctor</label>
+          <select id="professional" formControlName="professional">
+            <option value="">Select Doctor</option>
+            <option *ngFor="let doctor of medicalProfessionals" [value]="doctor.user.bsn">Dr. {{ doctor.user.lastName }}</option>
+          </select>
+          <small *ngIf="reviewForm.get('professional')?.invalid && reviewForm.get('professional')?.touched" style="color: red;">
+            Doctor is required
+          </small>
+        </fieldset>
+
+        <fieldset class="form-group form-group-message">
+          <label for="message">Message</label>
+          <textarea id="message" formControlName="message" rows="5" placeholder="Message"></textarea>
+        </fieldset>
+
+        <footer>
+          <button type="submit" class="save-btn" [disabled]="reviewForm.invalid">Save experience</button>
+        </footer>
+      </section>
+    </form>
+
+    <aside class="doctor-info">
+      <section class="doctor-nl">
+        <p class="insurance">Nationale-Nederlanden</p>
+        <p class="insurance-subtext">All risk (most insurances included)</p>
+      </section>
+    </aside>
+  </article>
+</main>
